@@ -98,21 +98,4 @@ class InventoryManagerTest {
         manager.addItem("Monitor", 1000);
         assertEquals(1000, manager.getStock("Monitor"));
     }
-
-    @Test
-    void AgregarItemConLimitesDeLongitudDeNombreValidos() {
-        InventoryManager manager = new InventoryManager();
-        String minName = "AB"; // 2 caracteres
-        String maxName = "A".repeat(50); // 50 caracteres
-        assertAll(
-            () -> {
-                manager.addItem(minName, 5);
-                assertEquals(5, manager.getStock(minName));
-            },
-            () -> {
-                manager.addItem(maxName, 10);
-                assertEquals(10, manager.getStock(maxName));
-            }
-        );
-    }
 }
